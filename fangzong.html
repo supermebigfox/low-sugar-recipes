@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>放纵餐 · 偶尔解个馋</title>
+<style>
+  :root {
+    --bg: #FBF7EF;
+    --card: #FFFFFF;
+    --ink: #263238;
+    --muted: #5A656B;
+    --green: #2E6B34;
+    --green-soft: #EBF3EC;
+    --accent: #C8451B;
+    --accent-bright: #D9532B;
+    --accent-deep: #A83510;
+    --accent-soft: #FDF0EB;
+    --border: #E8DFD1;
+    --disabled-bg: #DFD8CD;
+    --disabled-ink: #6D675F;
+    --shadow: 0 10px 30px rgba(72, 46, 26, 0.08);
+    --shadow-btn: 0 6px 18px rgba(200, 69, 27, 0.25);
+    --radius-card: 24px;
+    --radius-pill: 999px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, a {
+    font: inherit;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid #D9532B;
+    outline-offset: 3px;
+  }
+
+  .top-band {
+    height: 8px;
+    background: linear-gradient(90deg, #E87D44 0%, #D9532B 48%, #C8451B 100%);
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+  }
+
+  .page-header {
+    background: linear-gradient(180deg, #FFF5EC 0%, #FFFFFF 100%);
+    border: 1px solid #F3DEC9;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    padding: 22px 22px 24px;
+    margin-bottom: 20px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .badge-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #F4C8B8;
+    border-radius: var(--radius-pill);
+    padding: 6px 14px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1.5px solid #C6DEC8;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    transition: transform 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+  }
+
+  .back-link:hover {
+    background: #DFECDF;
+  }
+
+  .back-link:active {
+    transform: scale(0.96);
+    background: #CFE3D0;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(34px, 6.5vw, 44px);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 19px;
+    color: var(--muted);
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    padding: 24px 20px;
+    margin-bottom: 20px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 4px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1.5px solid #F2C5B4;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cat-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px 20px;
+    border-radius: var(--radius-pill);
+    border: 2px solid #E2D6C5;
+    background: #FFFDF9;
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 2px 6px rgba(38, 50, 56, 0.05);
+    transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 120ms ease;
+  }
+
+  .cat-pill:hover {
+    border-color: #D58B70;
+    background: #FFF7F2;
+  }
+
+  .cat-pill:active {
+    transform: scale(0.96);
+    background: #F6ECE4;
+    box-shadow: 0 1px 3px rgba(38, 50, 56, 0.12);
+  }
+
+  .cat-pill .cat-count {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .cat-pill .cat-check {
+    display: none;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .cat-pill.is-selected {
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+    border-color: var(--accent-deep);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(200, 69, 27, 0.28);
+  }
+
+  .cat-pill.is-selected .cat-count {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .cat-pill.is-selected .cat-check {
+    display: inline-block;
+  }
+
+  .cat-pill.is-selected:active {
+    transform: scale(0.96);
+    background: var(--accent-deep);
+    box-shadow: 0 3px 8px rgba(168, 53, 16, 0.36);
+  }
+
+  .cat-pill.anim-bounce {
+    animation: pillBounce 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .anim-shake {
+    animation: rejectShake 400ms ease-in-out;
+  }
+
+  @keyframes pillBounce {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes rejectShake {
+    0%, 100% { transform: translateX(0); }
+    16% { transform: translateX(-6px); }
+    33% { transform: translateX(6px); }
+    50% { transform: translateX(-6px); }
+    66% { transform: translateX(6px); }
+    83% { transform: translateX(-6px); }
+  }
+
+  .draw-controls {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .draw-btn {
+    width: 100%;
+    max-width: 460px;
+    min-height: 62px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    box-shadow: var(--shadow-btn);
+    transition: transform 120ms ease, background 150ms ease, box-shadow 120ms ease, opacity 150ms ease;
+  }
+
+  .draw-btn:hover:not(.is-idle):not(:disabled) {
+    box-shadow: 0 10px 24px rgba(200, 69, 27, 0.34);
+  }
+
+  .draw-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 3px 10px rgba(168, 53, 16, 0.38);
+  }
+
+  .draw-btn.is-idle {
+    background: var(--disabled-bg);
+    color: var(--disabled-ink);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .draw-btn.is-idle:active {
+    transform: scale(0.96);
+    background: #CEC6B8;
+  }
+
+  .draw-btn:disabled {
+    background: #D9866A;
+    color: #FFF8F5;
+    box-shadow: none;
+    cursor: wait;
+  }
+
+  .draw-hint {
+    margin: 10px 0 0;
+    min-height: 26px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  /* 抽牌舞台与结果区 */
+  .stage-panel {
+    background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E7 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+    padding: 24px 18px;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .stage-idle {
+    width: 100%;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .deck-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 230px;
+    margin: 0 auto;
+    perspective: 1200px;
+  }
+
+  .play-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 138px;
+    height: 196px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #E25E35 0%, #C8451B 100%);
+    border: 3px solid #FFF7EF;
+    box-shadow: 0 10px 22px rgba(130, 38, 12, 0.22);
+    transform-origin: center center;
+    will-change: transform, opacity;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .play-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 12px;
+    border: 2px dashed rgba(255, 245, 232, 0.72);
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+  }
+
+  .play-card::after {
+    content: "解馋";
+    position: relative;
+    z-index: 1;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(255, 248, 238, 0.94);
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(120, 30, 8, 0.2);
+  }
+
+  .deck-wrap.is-resting .play-card[data-i="0"] { transform: translate(-50%, -50%) translateX(-56px) rotate(-14deg); opacity: 0.85; }
+  .deck-wrap.is-resting .play-card[data-i="1"] { transform: translate(-50%, -50%) translateX(-28px) rotate(-7deg); opacity: 0.92; }
+  .deck-wrap.is-resting .play-card[data-i="2"] { transform: translate(-50%, -50%) rotate(0deg); z-index: 3; }
+  .deck-wrap.is-resting .play-card[data-i="3"] { transform: translate(-50%, -50%) translateX(28px) rotate(7deg); opacity: 0.92; z-index: 2; }
+  .deck-wrap.is-resting .play-card[data-i="4"] { transform: translate(-50%, -50%) translateX(56px) rotate(14deg); opacity: 0.85; z-index: 1; }
+
+  .deck-wrap.is-shuffling .play-card[data-i="0"] { animation: shuffle0 1450ms ease-in-out forwards; z-index: 2; }
+  .deck-wrap.is-shuffling .play-card[data-i="1"] { animation: shuffle1 1450ms ease-in-out forwards; z-index: 3; }
+  .deck-wrap.is-shuffling .play-card[data-i="2"] { animation: shuffle2 1450ms ease-in-out forwards; z-index: 5; }
+  .deck-wrap.is-shuffling .play-card[data-i="3"] { animation: shuffle3 1450ms ease-in-out forwards; z-index: 4; }
+  .deck-wrap.is-shuffling .play-card[data-i="4"] { animation: shuffle4 1450ms ease-in-out forwards; z-index: 1; }
+
+  @keyframes shuffle0 {
+    0%   { transform: translate(-50%, -50%) translateX(-56px) rotate(-14deg); opacity: 0.85; }
+    24%  { transform: translate(-50%, -50%) translateX(76px) rotate(12deg) scale(0.95); opacity: 0.95; }
+    52%  { transform: translate(-50%, -50%) translateX(-72px) rotate(-10deg) scale(1); opacity: 0.95; }
+    76%  { transform: translate(-50%, -50%) translateX(18px) rotate(4deg); opacity: 0.82; }
+    100% { transform: translate(-50%, -50%) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+  }
+  @keyframes shuffle1 {
+    0%   { transform: translate(-50%, -50%) translateX(-28px) rotate(-7deg); opacity: 0.92; }
+    24%  { transform: translate(-50%, -50%) translateX(-76px) rotate(-15deg); opacity: 0.98; }
+    52%  { transform: translate(-50%, -50%) translateX(64px) rotate(10deg); opacity: 0.98; }
+    76%  { transform: translate(-50%, -50%) translateX(-16px) rotate(-3deg); opacity: 0.85; }
+    100% { transform: translate(-50%, -50%) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+  }
+  @keyframes shuffle2 {
+    0%   { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+    24%  { transform: translate(-50%, -50%) translateY(-14px) rotate(6deg) scale(1.06); opacity: 1; }
+    52%  { transform: translate(-50%, -50%) translateY(-10px) rotate(-6deg) scale(1.06); opacity: 1; }
+    76%  { transform: translate(-50%, -50%) translateY(0) rotate(0deg) scale(1.04); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotateY(90deg) scale(1.04); opacity: 0.95; }
+  }
+  @keyframes shuffle3 {
+    0%   { transform: translate(-50%, -50%) translateX(28px) rotate(7deg); opacity: 0.92; }
+    24%  { transform: translate(-50%, -50%) translateX(-58px) rotate(-9deg); opacity: 0.98; }
+    52%  { transform: translate(-50%, -50%) translateX(76px) rotate(14deg); opacity: 0.98; }
+    76%  { transform: translate(-50%, -50%) translateX(14px) rotate(3deg); opacity: 0.85; }
+    100% { transform: translate(-50%, -50%) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+  }
+  @keyframes shuffle4 {
+    0%   { transform: translate(-50%, -50%) translateX(56px) rotate(14deg); opacity: 0.85; }
+    24%  { transform: translate(-50%, -50%) translateX(56px) rotate(16deg) scale(0.95); opacity: 0.95; }
+    52%  { transform: translate(-50%, -50%) translateX(-76px) rotate(-13deg); opacity: 0.95; }
+    76%  { transform: translate(-50%, -50%) translateX(-10px) rotate(-2deg); opacity: 0.82; }
+    100% { transform: translate(-50%, -50%) translateX(0) rotate(0deg) scale(0.9); opacity: 0; }
+  }
+
+  .idle-caption {
+    margin: 14px 0 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  /* 多卡结果区域 */
+  .results-area {
+    width: 100%;
+  }
+
+  .results-header {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .results-title {
+    margin: 0 0 6px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .results-sub {
+    margin: 0;
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  .results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .result-card {
+    width: 100%;
+    background: var(--card);
+    border: 2px solid #F1D3C2;
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(120, 42, 16, 0.1);
+    padding: 24px 20px 20px;
+    text-align: center;
+    will-change: transform, opacity;
+    transition: opacity 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  }
+
+  .result-card.is-entering {
+    animation: resultReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .result-card.is-chosen {
+    border-color: var(--green);
+    background: linear-gradient(180deg, #F6FBF6 0%, #FFFFFF 45%);
+    box-shadow: 0 14px 36px rgba(46, 107, 52, 0.2);
+  }
+
+  .result-card.is-dimmed {
+    opacity: 0.68;
+  }
+
+  @keyframes resultReveal {
+    0% {
+      opacity: 0;
+      transform: perspective(1000px) rotateY(-55deg) scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: perspective(1000px) rotateY(0deg) scale(1);
+    }
+  }
+
+  .result-kicker {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .result-card.is-chosen .result-kicker {
+    color: var(--green);
+  }
+
+  .result-name {
+    margin: 0 0 14px;
+    font-size: clamp(34px, 6.5vw, 42px);
+    line-height: 1.25;
+    font-weight: 800;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .result-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 15px;
+    border-radius: var(--radius-pill);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .tag-cat {
+    background: var(--green-soft);
+    color: var(--green);
+    border: 1px solid #C5DFC7;
+  }
+
+  .tag-reason {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #F2C5B4;
+  }
+
+  .tag-kcal {
+    background: #FFF6E0;
+    color: #8F5300;
+    border: 1px solid #EDD39C;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .btn-pick,
+  .btn-recipe,
+  .btn-again {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 12px 22px;
+    border-radius: var(--radius-pill);
+    font-size: 19px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease, background-color 140ms ease, box-shadow 120ms ease, border-color 140ms ease, color 140ms ease;
+  }
+
+  .btn-pick,
+  .btn-recipe {
+    flex: 1 1 200px;
+    max-width: 280px;
+  }
+
+  .btn-pick {
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+    color: #FFFFFF;
+    border: 2px solid var(--accent-deep);
+    box-shadow: 0 6px 16px rgba(200, 69, 27, 0.24);
+  }
+
+  .btn-pick:active {
+    transform: scale(0.96);
+    background: var(--accent-deep);
+  }
+
+  .btn-pick.is-picked {
+    background: var(--green);
+    border-color: #215026;
+    box-shadow: 0 6px 16px rgba(46, 107, 52, 0.24);
+  }
+
+  .btn-pick.is-picked:active {
+    transform: scale(0.96);
+    background: #1E4A22;
+  }
+
+  .btn-recipe {
+    background: #FFFFFF;
+    color: var(--green);
+    border: 2px solid var(--green);
+  }
+
+  .btn-recipe:hover {
+    background: var(--green-soft);
+  }
+
+  .btn-recipe:active {
+    transform: scale(0.96);
+    background: #D9ECD9;
+  }
+
+  .chosen-banner {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: var(--green-soft);
+    border: 1.5px solid #B9D8BC;
+    color: #1F4E24;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .chosen-banner.is-popping {
+    animation: pillBounce 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .results-footer {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .btn-again {
+    width: 100%;
+    max-width: 360px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 2px solid var(--accent-bright);
+    box-shadow: 0 4px 12px rgba(200, 69, 27, 0.12);
+  }
+
+  .btn-again:hover {
+    background: #FCE4DB;
+  }
+
+  .btn-again:active {
+    transform: scale(0.96);
+    background: #F7D3C5;
+    box-shadow: 0 2px 6px rgba(200, 69, 27, 0.25);
+  }
+
+  .health-note {
+    width: 100%;
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #F4F7F3;
+    border: 1px solid #D7E5D8;
+    color: #35473A;
+    font-size: 16px;
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  /* 自定义 CSS 模态框（绝不使用原生 alert/confirm/prompt） */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(38, 50, 56, 0.48);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+
+  .modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 24px 60px rgba(20, 28, 32, 0.28);
+    overflow: hidden;
+    transform: scale(0.92);
+    opacity: 0;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  }
+
+  .modal-backdrop.is-open .modal-card {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .modal-stripe {
+    height: 10px;
+    background: linear-gradient(90deg, var(--accent-bright), var(--accent));
+  }
+
+  .modal-body-wrap {
+    padding: 24px 24px 26px;
+    text-align: center;
+  }
+
+  .modal-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 2px solid #F2BFA9;
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 52px;
+    text-align: center;
+  }
+
+  .modal-title {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .modal-text {
+    margin: 0 0 22px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #3E4A50;
+  }
+
+  .modal-ok {
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(200, 69, 27, 0.26);
+    transition: transform 120ms ease, background 120ms ease, box-shadow 120ms ease;
+  }
+
+  .modal-ok:active {
+    transform: scale(0.96);
+    background: var(--accent-deep);
+    box-shadow: 0 2px 8px rgba(168, 53, 16, 0.36);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 560px) {
+    .wrap {
+      padding: 14px 12px 44px;
+    }
+    .page-header,
+    .panel {
+      padding: 20px 16px;
+    }
+    .cat-pill {
+      flex: 1 1 calc(50% - 6px);
+      padding: 10px 12px;
+      font-size: 19px;
+    }
+    .result-card {
+      padding: 20px 16px 18px;
+    }
+    .btn-pick,
+    .btn-recipe {
+      max-width: none;
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto;
+    }
+  }
+
+.meal-bar { margin-top:14px; background:#FFF6E8; border:2px solid #F0B49A; border-radius:18px; padding:18px; text-align:center; }
+.meal-bar-title { font-size:20px; font-weight:700; color:#9A3412; margin-bottom:12px; }
+.meal-bar-btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.meal-btn { min-height:56px; padding:12px 30px; font-size:20px; font-weight:800; border-radius:999px; border:none; background:#C8451B; color:#fff; cursor:pointer; transition:transform .12s ease; }
+.meal-btn:active { transform:scale(.96); }
+.meal-bar-done { margin-top:12px; font-size:18px; color:#2E6B34; font-weight:700; }
+.meal-bar-done a { color:#C8451B; }
+
+.meal-modal-btns { display:flex; flex-direction:column; gap:12px; margin-top:6px; }
+.meal-modal-btns .modal-ok { width:100%; }
+.modal-cancel { margin-top:14px; background:none; border:none; color:#8a8a80; font-size:17px; padding:10px; cursor:pointer; }
+.modal-cancel:active { transform:scale(.96); }
+</style>
+</head>
+<body ontouchstart="">
+  <div class="top-band" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="page-header">
+      <div class="header-top">
+        <span class="badge-tag">偶尔解馋专用</span>
+        <a class="back-link" href="index.html">← 回到每日菜谱</a>
+      </div>
+      <h1>放纵餐</h1>
+      <p class="subtitle">天天控糖不容易，偶尔也得解个馋 —— 选几样抽几道，挑一道点到为止</p>
+    </header>
+
+    <section class="panel" aria-labelledby="pick-heading">
+      <div class="section-head">
+        <h2 class="section-title" id="pick-heading">今天想吃点啥？（最多选 3 样）</h2>
+        <span class="count-pill" id="selectedCount" aria-live="polite">已选 0 / 3</span>
+      </div>
+
+      <div class="cat-grid" id="catGrid" role="group" aria-label="食材品类选择"></div>
+
+      <div class="draw-controls">
+        <button type="button" class="draw-btn is-idle" id="drawBtn" aria-disabled="true">开抽 · 就馋这一口</button>
+        <p class="draw-hint" id="drawHint">先选 1–3 样想吃的食材</p>
+      </div>
+    </section>
+
+    <section class="stage-panel" id="stagePanel" aria-live="polite">
+      <div class="stage-idle" id="deckStage">
+        <div class="deck-wrap is-resting" id="deckWrap" aria-hidden="true">
+          <div class="play-card" data-i="0"></div>
+          <div class="play-card" data-i="1"></div>
+          <div class="play-card" data-i="2"></div>
+          <div class="play-card" data-i="3"></div>
+          <div class="play-card" data-i="4"></div>
+        </div>
+        <p class="idle-caption" id="deckCaption">选几样就给你各抽 1 道菜，抽完挑自己最想吃的</p>
+      </div>
+
+      <div class="results-area" id="resultsArea" hidden>
+        <div class="results-header">
+          <h2 class="results-title" id="resultsTitle"></h2>
+          <p class="results-sub" id="resultsSub"></p>
+        </div>
+        <div class="results-list" id="resultsList"></div>
+        <div class="chosen-banner" id="chosenBanner" hidden></div>
+        <div class="results-footer">
+          <button type="button" class="btn-again" id="againBtn">再抽一道</button>
+          <p class="health-note">放纵餐建议一周最多一次；吃的时候先吃蔬菜和肉，主食减半，餐后散步 20 分钟。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="warnModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <div class="modal-card">
+      <div class="modal-stripe" aria-hidden="true"></div>
+      <div class="modal-body-wrap">
+        <div class="modal-icon" aria-hidden="true">⚠</div>
+        <h2 class="modal-title" id="modalTitle">先停一下</h2>
+        <p class="modal-text" id="modalText"></p>
+        <button type="button" class="modal-ok" id="modalOkBtn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mealModal" role="dialog" aria-modal="true" aria-labelledby="mealModalTitle">
+    <div class="modal-card">
+      <div class="modal-stripe" aria-hidden="true"></div>
+      <div class="modal-body-wrap">
+        <div class="modal-icon" aria-hidden="true">🎴</div>
+        <h2 class="modal-title" id="mealModalTitle">就吃这道</h2>
+        <p class="modal-text" id="mealModalText"></p>
+        <div class="meal-modal-btns">
+          <button type="button" class="modal-ok" id="mealLunchBtn">◐ 中午吃</button>
+          <button type="button" class="modal-ok" id="mealDinnerBtn">☾ 晚上吃</button>
+        </div>
+        <button type="button" class="modal-cancel" id="mealCancelBtn">先不加</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const DISHES = [{"name": "朱雀汤", "cat": "其他", "reason": "含糖/甜口", "kcal": 168, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E6%9C%B1%E9%9B%80%E6%B1%A4/%E6%9C%B1%E9%9B%80%E6%B1%A4.md"}, {"name": "空气炸锅面包片", "cat": "其他", "reason": "油炸", "kcal": 254, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E9%9D%A2%E5%8C%85%E7%89%87.md"}, {"name": "腊八粥", "cat": "其他", "reason": "含糖/甜口", "kcal": 2042, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E8%85%8A%E5%85%AB%E7%B2%A5.md"}, {"name": "银耳莲子粥", "cat": "其他", "reason": "含糖/甜口", "kcal": 282, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E9%93%B6%E8%80%B3%E8%8E%B2%E5%AD%90%E7%B2%A5/%E9%93%B6%E8%80%B3%E8%8E%B2%E5%AD%90%E7%B2%A5.md"}, {"name": "冷吃兔", "cat": "其他肉类", "reason": "油炸", "kcal": 590, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%86%B7%E5%90%83%E5%85%94.md"}, {"name": "卤菜", "cat": "其他肉类", "reason": "含糖/甜口、油炸", "kcal": 467, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8D%A4%E8%8F%9C/%E5%8D%A4%E8%8F%9C.md"}, {"name": "番茄红酱", "cat": "其他肉类", "reason": "含糖/甜口", "kcal": 1955, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%95%AA%E8%8C%84%E7%BA%A2%E9%85%B1.md"}, {"name": "尖叫牛蛙", "cat": "牛", "reason": "油炸", "kcal": 1643, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B0%96%E5%8F%AB%E7%89%9B%E8%9B%99/%E5%B0%96%E5%8F%AB%E7%89%9B%E8%9B%99.md"}, {"name": "广式萝卜牛腩", "cat": "牛", "reason": "含糖/甜口", "kcal": 483, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B9%BF%E5%BC%8F%E8%90%9D%E5%8D%9C%E7%89%9B%E8%85%A9/%E5%B9%BF%E5%BC%8F%E8%90%9D%E5%8D%9C%E7%89%9B%E8%85%A9.md"}, {"name": "柱候牛腩", "cat": "牛", "reason": "含糖/甜口", "kcal": 980, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9.md"}, {"name": "澳门湿版免治牛肉饭", "cat": "牛", "reason": "含糖/甜口", "kcal": 1011, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%BE%B3%E9%97%A8%E6%B9%BF%E7%89%88%E5%85%8D%E6%B2%BB%E7%89%9B%E8%82%89%E9%A5%AD/%E6%BE%B3%E9%97%A8%E6%B9%BF%E7%89%88%E5%85%8D%E6%B2%BB%E7%89%9B%E8%82%89%E9%A5%AD.md"}, {"name": "西红柿土豆炖牛肉", "cat": "牛", "reason": "含糖/甜口", "kcal": 827, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E5%9C%9F%E8%B1%86%E7%82%96%E7%89%9B%E8%82%89/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E5%9C%9F%E8%B1%86%E7%82%96%E7%89%9B%E8%82%89.md"}, {"name": "西红柿牛腩", "cat": "牛", "reason": "含糖/甜口", "kcal": 1569, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%89%9B%E8%85%A9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%89%9B%E8%85%A9.md"}, {"name": "酱牛肉", "cat": "牛", "reason": "含糖/甜口", "kcal": 2265, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%85%B1%E7%89%9B%E8%82%89/%E9%85%B1%E7%89%9B%E8%82%89.md"}, {"name": "农家一碗香", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 1638, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99.md"}, {"name": "南派红烧肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 3248, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E8%82%89/%E5%8D%97%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89.md"}, {"name": "台式卤肉饭", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 1495, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8F%B0%E5%BC%8F%E5%8D%A4%E8%82%89%E9%A5%AD/%E5%8F%B0%E5%BC%8F%E5%8D%A4%E8%82%89%E9%A5%AD.md"}, {"name": "咕噜肉", "cat": "猪", "reason": "含糖/甜口", "kcal": 673, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%92%95%E5%99%9C%E8%82%89.md"}, {"name": "商芝肉", "cat": "猪", "reason": "含糖/甜口、油炸、高脂", "kcal": 1621, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%95%86%E8%8A%9D%E8%82%89.md"}, {"name": "土豆炖排骨", "cat": "猪", "reason": "含糖/甜口、油炸", "kcal": 991, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%9C%9F%E8%B1%86%E7%82%96%E6%8E%92%E9%AA%A8/%E5%9C%9F%E8%B1%86%E7%82%96%E6%8E%92%E9%AA%A8.md"}, {"name": "小米辣炒肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 620, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B0%8F%E7%B1%B3%E8%BE%A3%E7%82%92%E8%82%89.md"}, {"name": "小酥肉", "cat": "猪", "reason": "油炸", "kcal": 1939, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B0%8F%E9%85%A5%E8%82%89.md"}, {"name": "带把肘子", "cat": "猪", "reason": "含糖/甜口", "kcal": 1037, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B8%A6%E6%8A%8A%E8%82%98%E5%AD%90.md"}, {"name": "徽派红烧肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 3847, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89.md"}, {"name": "梅菜扣肉", "cat": "猪", "reason": "含糖/甜口、油炸、高脂", "kcal": 3756, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89.md"}, {"name": "水煮肉片", "cat": "猪", "reason": "含糖/甜口", "kcal": 361, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B0%B4%E7%85%AE%E8%82%89%E7%89%87.md"}, {"name": "洋葱炒猪肉", "cat": "猪", "reason": "含糖/甜口", "kcal": 979, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B4%8B%E8%91%B1%E7%82%92%E7%8C%AA%E8%82%89.md"}, {"name": "淄博烧烤", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 650, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B7%84%E5%8D%9A%E7%83%A7%E7%83%A4/%E6%B7%84%E5%8D%9A%E7%83%A7%E7%83%A4.md"}, {"name": "湖南家常红烧肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 1348, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89.md"}, {"name": "简易红烧肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 2775, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E8%82%89/%E7%AE%80%E6%98%93%E7%BA%A2%E7%83%A7%E8%82%89.md"}, {"name": "粉蒸肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 1606, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%B2%89%E8%92%B8%E8%82%89.md"}, {"name": "糖醋排骨", "cat": "猪", "reason": "含糖/甜口、油炸", "kcal": 1022, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8/%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8.md"}, {"name": "糖醋里脊", "cat": "猪", "reason": "含糖/甜口、油炸", "kcal": 1573, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%B3%96%E9%86%8B%E9%87%8C%E8%84%8A.md"}, {"name": "红烧猪蹄", "cat": "猪", "reason": "含糖/甜口", "kcal": 639, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E7%8C%AA%E8%B9%84/%E7%BA%A2%E7%83%A7%E7%8C%AA%E8%B9%84.md"}, {"name": "老式锅包肉", "cat": "猪", "reason": "含糖/甜口、油炸", "kcal": 882, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%80%81%E5%BC%8F%E9%94%85%E5%8C%85%E8%82%89/%E8%80%81%E5%BC%8F%E9%94%85%E5%8C%85%E8%82%89.md"}, {"name": "腐乳肉", "cat": "猪", "reason": "含糖/甜口、高脂", "kcal": 1190, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%85%90%E4%B9%B3%E8%82%89.md"}, {"name": "虎皮肘子", "cat": "猪", "reason": "含糖/甜口、油炸", "kcal": 1018, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%99%8E%E7%9A%AE%E8%82%98%E5%AD%90.md"}, {"name": "豉汁排骨", "cat": "猪", "reason": "含糖/甜口", "kcal": 1513, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%B1%89%E6%B1%81%E6%8E%92%E9%AA%A8.md"}, {"name": "酱排骨", "cat": "猪", "reason": "含糖/甜口", "kcal": 1351, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/%E9%85%B1%E6%8E%92%E9%AA%A8.md"}, {"name": "醉排骨", "cat": "猪", "reason": "含糖/甜口、油炸", "kcal": 934, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%86%89%E6%8E%92%E9%AA%A8/%E9%86%89%E6%8E%92%E9%AA%A8.md"}, {"name": "青椒酿", "cat": "猪", "reason": "含糖/甜口", "kcal": 1403, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%9D%92%E6%A4%92%E9%85%BF/%E9%9D%92%E6%A4%92%E9%85%BF.md"}, {"name": "乾隆白菜", "cat": "素菜", "reason": "含糖/甜口", "kcal": 150, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E4%B9%BE%E9%9A%86%E7%99%BD%E8%8F%9C/%E4%B9%BE%E9%9A%86%E7%99%BD%E8%8F%9C.md"}, {"name": "凉拌木耳", "cat": "素菜", "reason": "含糖/甜口", "kcal": 129, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3.md"}, {"name": "凉拌油麦菜", "cat": "素菜", "reason": "含糖/甜口", "kcal": 191, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%B2%B9%E9%BA%A6%E8%8F%9C.md"}, {"name": "凉拌金针菇", "cat": "素菜", "reason": "含糖/甜口", "kcal": 163, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E9%87%91%E9%92%88%E8%8F%87.md"}, {"name": "印度土豆花菜", "cat": "素菜", "reason": "油炸", "kcal": 668, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%8D%B0%E5%BA%A6%E5%9C%9F%E8%B1%86%E8%8A%B1%E8%8F%9C.md"}, {"name": "印度葫芦丸子", "cat": "素菜", "reason": "油炸", "kcal": 571, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%8D%B0%E5%BA%A6%E8%91%AB%E8%8A%A6%E4%B8%B8%E5%AD%90.md"}, {"name": "地三鲜", "cat": "素菜", "reason": "油炸", "kcal": 264, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%9C%B0%E4%B8%89%E9%B2%9C/%E5%9C%B0%E4%B8%89%E9%B2%9C.md"}, {"name": "干锅花菜", "cat": "素菜", "reason": "含糖/甜口、高脂", "kcal": 759, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%B9%B2%E9%94%85%E8%8A%B1%E8%8F%9C/%E5%B9%B2%E9%94%85%E8%8A%B1%E8%8F%9C.md"}, {"name": "拔丝土豆", "cat": "素菜", "reason": "含糖/甜口", "kcal": 1158, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86.md"}, {"name": "松仁玉米", "cat": "素菜", "reason": "含糖/甜口", "kcal": 580, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E6%9D%BE%E4%BB%81%E7%8E%89%E7%B1%B3.md"}, {"name": "炒青菜", "cat": "素菜", "reason": "含糖/甜口", "kcal": 152, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%82%92%E9%9D%92%E8%8F%9C.md"}, {"name": "炸洋葱花", "cat": "素菜", "reason": "油炸", "kcal": 850, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%82%B8%E6%B4%8B%E8%91%B1%E8%8A%B1/%E7%82%B8%E6%B4%8B%E8%91%B1%E8%8A%B1.md"}, {"name": "糖拌西红柿", "cat": "素菜", "reason": "含糖/甜口", "kcal": 104, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md"}, {"name": "红烧茄子", "cat": "素菜", "reason": "油炸", "kcal": 547, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E8%8C%84%E5%AD%90.md"}, {"name": "蒜蓉空心菜", "cat": "素菜", "reason": "含糖/甜口", "kcal": 440, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C.md"}, {"name": "蒜蓉西兰花", "cat": "素菜", "reason": "含糖/甜口", "kcal": 187, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md"}, {"name": "蒲烧茄子", "cat": "素菜", "reason": "含糖/甜口", "kcal": 326, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%92%B2%E7%83%A7%E8%8C%84%E5%AD%90.md"}, {"name": "虎皮青椒", "cat": "素菜", "reason": "含糖/甜口", "kcal": 341, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92.md"}, {"name": "蚝油生菜", "cat": "素菜", "reason": "含糖/甜口", "kcal": 125, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E7%94%9F%E8%8F%9C.md"}, {"name": "枝竹羊腩煲", "cat": "羊", "reason": "含糖/甜口", "kcal": 2391, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%9E%9D%E7%AB%B9%E7%BE%8A%E8%85%A9%E7%85%B2/%E6%9E%9D%E7%AB%B9%E7%BE%8A%E8%85%A9%E7%85%B2.md"}, {"name": "羊排焖面", "cat": "羊", "reason": "含糖/甜口", "kcal": 1616, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BE%8A%E6%8E%92%E7%84%96%E9%9D%A2/%E7%BE%8A%E6%8E%92%E7%84%96%E9%9D%A2.md"}, {"name": "萝卜炖羊排", "cat": "羊", "reason": "含糖/甜口", "kcal": 1259, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%90%9D%E5%8D%9C%E7%82%96%E7%BE%8A%E6%8E%92.md"}, {"name": "小龙虾", "cat": "虾", "reason": "油炸", "kcal": 571, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E5%B0%8F%E9%BE%99%E8%99%BE/%E5%B0%8F%E9%BE%99%E8%99%BE.md"}, {"name": "油焖大虾", "cat": "虾", "reason": "含糖/甜口", "kcal": 584, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE.md"}, {"name": "芥末罗氏虾", "cat": "虾", "reason": "含糖/甜口", "kcal": 579, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%8A%A5%E6%9C%AB%E7%BD%97%E6%B0%8F%E8%99%BE/%E8%8A%A5%E6%9C%AB%E7%BD%97%E6%B0%8F%E8%99%BE.md"}, {"name": "芥末黄油罗氏虾", "cat": "虾", "reason": "含糖/甜口", "kcal": 637, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%8A%A5%E6%9C%AB%E9%BB%84%E6%B2%B9%E7%BD%97%E6%B0%8F%E8%99%BE/%E8%8A%A5%E6%9C%AB%E9%BB%84%E6%B2%B9%E7%BD%97%E6%B0%8F%E8%99%BE.md"}, {"name": "黄油煎虾", "cat": "虾", "reason": "含糖/甜口", "kcal": 741, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%BB%84%E6%B2%B9%E7%85%8E%E8%99%BE/%E9%BB%84%E6%B2%B9%E7%85%8E%E8%99%BE.md"}, {"name": "油醋爆蛋", "cat": "蛋", "reason": "含糖/甜口", "kcal": 471, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E6%B2%B9%E9%86%8B%E7%88%86%E8%9B%8B.md"}, {"name": "苏格兰蛋", "cat": "蛋", "reason": "油炸", "kcal": 599, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B.md"}, {"name": "茶叶蛋", "cat": "蛋", "reason": "含糖/甜口", "kcal": 193, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E8%8C%B6%E5%8F%B6%E8%9B%8B.md"}, {"name": "蛋煎糍粑", "cat": "蛋", "reason": "含糖/甜口", "kcal": 379, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md"}, {"name": "蛏抱蛋", "cat": "蛋", "reason": "油炸", "kcal": 1229, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/%E8%9B%8F%E6%8A%B1%E8%9B%8B.md"}, {"name": "雷椒皮蛋", "cat": "蛋", "reason": "含糖/甜口", "kcal": 448, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E9%9B%B7%E6%A4%92%E7%9A%AE%E8%9B%8B.md"}, {"name": "韩国麻药鸡蛋", "cat": "蛋", "reason": "含糖/甜口", "kcal": 669, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E9%9F%A9%E5%9B%BD%E9%BA%BB%E8%8D%AF%E9%B8%A1%E8%9B%8B.md"}, {"name": "鸡蛋花", "cat": "蛋", "reason": "含糖/甜口", "kcal": 107, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E9%B8%A1%E8%9B%8B%E8%8A%B1/%E9%B8%A1%E8%9B%8B%E8%8A%B1.md"}, {"name": "肉蟹煲", "cat": "蟹", "reason": "含糖/甜口、油炸", "kcal": 2111, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%82%89%E8%9F%B9%E7%85%B2.md"}, {"name": "酱炖蟹", "cat": "蟹", "reason": "含糖/甜口", "kcal": 468, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%85%B1%E7%82%96%E8%9F%B9.md"}, {"name": "凉拌豆腐", "cat": "豆腐", "reason": "含糖/甜口", "kcal": 343, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E8%B1%86%E8%85%90.md"}, {"name": "家常日本豆腐", "cat": "豆腐", "reason": "含糖/甜口", "kcal": 946, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%AE%B6%E5%B8%B8%E6%97%A5%E6%9C%AC%E8%B1%86%E8%85%90.md"}, {"name": "皮蛋豆腐", "cat": "豆腐", "reason": "含糖/甜口", "kcal": 566, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%9A%AE%E8%9B%8B%E8%B1%86%E8%85%90.md"}, {"name": "脆皮豆腐", "cat": "豆腐", "reason": "含糖/甜口", "kcal": 840, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%84%86%E7%9A%AE%E8%B1%86%E8%85%90.md"}, {"name": "响油鳝丝", "cat": "鱼", "reason": "含糖/甜口", "kcal": 556, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E5%93%8D%E6%B2%B9%E9%B3%9D%E4%B8%9D.md"}, {"name": "糖醋鲤鱼", "cat": "鱼", "reason": "含糖/甜口、油炸", "kcal": 1011, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC.md"}, {"name": "红烧鱼", "cat": "鱼", "reason": "含糖/甜口", "kcal": 570, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E7%BA%A2%E7%83%A7%E9%B1%BC.md"}, {"name": "红烧鲤鱼", "cat": "鱼", "reason": "含糖/甜口、高脂", "kcal": 1051, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E7%BA%A2%E7%83%A7%E9%B2%A4%E9%B1%BC.md"}, {"name": "葱烧海参", "cat": "鱼", "reason": "含糖/甜口", "kcal": 299, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82.md"}, {"name": "豆豉鲮鱼油麦菜", "cat": "鱼", "reason": "含糖/甜口", "kcal": 416, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C.md"}, {"name": "阳朔啤酒鱼", "cat": "鱼", "reason": "含糖/甜口", "kcal": 1092, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%98%B3%E6%9C%94%E5%95%A4%E9%85%92%E9%B1%BC/%E9%98%B3%E6%9C%94%E5%95%A4%E9%85%92%E9%B1%BC.md"}, {"name": "香煎翘嘴鱼", "cat": "鱼", "reason": "含糖/甜口", "kcal": 820, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%A6%99%E7%85%8E%E7%BF%98%E5%98%B4%E9%B1%BC/%E9%A6%99%E7%85%8E%E7%BF%98%E5%98%B4%E9%B1%BC.md"}, {"name": "鱼香肉丝", "cat": "鱼", "reason": "含糖/甜口", "kcal": 421, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%B1%BC%E9%A6%99%E8%82%89%E4%B8%9D.md"}, {"name": "鳊鱼炖豆腐", "cat": "鱼", "reason": "含糖/甜口", "kcal": 524, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90.md"}, {"name": "凉拌鸡丝", "cat": "鸡", "reason": "含糖/甜口", "kcal": 293, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D.md"}, {"name": "口水鸡", "cat": "鸡", "reason": "含糖/甜口", "kcal": 1392, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8F%A3%E6%B0%B4%E9%B8%A1/%E5%8F%A3%E6%B0%B4%E9%B8%A1.md"}, {"name": "可乐鸡翅", "cat": "鸡", "reason": "含糖/甜口", "kcal": 960, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8F%AF%E4%B9%90%E9%B8%A1%E7%BF%85.md"}, {"name": "宫保鸡丁", "cat": "鸡", "reason": "含糖/甜口", "kcal": 1790, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81.md"}, {"name": "干煸仔鸡", "cat": "鸡", "reason": "含糖/甜口、油炸", "kcal": 1300, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B9%B2%E7%85%B8%E4%BB%94%E9%B8%A1/%E5%B9%B2%E7%85%B8%E4%BB%94%E9%B8%A1.md"}, {"name": "新疆大盘鸡", "cat": "鸡", "reason": "含糖/甜口", "kcal": 1108, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1.md"}, {"name": "无骨鸡爪", "cat": "鸡", "reason": "含糖/甜口", "kcal": 815, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%97%A0%E9%AA%A8%E9%B8%A1%E7%88%AA/%E6%97%A0%E9%AA%A8%E9%B8%A1%E7%88%AA.md"}, {"name": "椒盐排条", "cat": "鸡", "reason": "油炸", "kcal": 1290, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%A4%92%E7%9B%90%E6%8E%92%E6%9D%A1.md"}, {"name": "甜辣烤全翅", "cat": "鸡", "reason": "含糖/甜口、油炸", "kcal": 775, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%94%9C%E8%BE%A3%E7%83%A4%E5%85%A8%E7%BF%85.md"}, {"name": "空气炸锅脆皮现腌炸鸡", "cat": "鸡", "reason": "油炸", "kcal": 700, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E8%84%86%E7%9A%AE%E7%8E%B0%E8%85%8C%E7%82%B8%E9%B8%A1/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E8%84%86%E7%9A%AE%E7%8E%B0%E8%85%8C%E7%82%B8%E9%B8%A1.md"}, {"name": "红烧鸡翅", "cat": "鸡", "reason": "含糖/甜口", "kcal": 1016, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E9%B8%A1%E7%BF%85.md"}, {"name": "荔枝肉", "cat": "鸡", "reason": "含糖/甜口、油炸", "kcal": 681, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/%E8%8D%94%E6%9E%9D%E8%82%89.md"}, {"name": "葱烧鸡腿", "cat": "鸡", "reason": "含糖/甜口", "kcal": 850, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%91%B1%E7%83%A7%E9%B8%A1%E8%85%BF.md"}, {"name": "贵州辣子鸡", "cat": "鸡", "reason": "油炸", "kcal": 1441, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%B4%B5%E5%B7%9E%E8%BE%A3%E5%AD%90%E9%B8%A1/%E8%B4%B5%E5%B7%9E%E8%BE%A3%E5%AD%90%E9%B8%A1.md"}, {"name": "黄焖鸡", "cat": "鸡", "reason": "含糖/甜口", "kcal": 766, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%BB%84%E7%84%96%E9%B8%A1.md"}, {"name": "啤酒鸭", "cat": "鸭", "reason": "含糖/甜口", "kcal": 170, "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%95%A4%E9%85%92%E9%B8%AD/%E5%95%A4%E9%85%92%E9%B8%AD.md"}];
+
+(function () {
+  "use strict";
+
+  const MAX_CATS = 3;
+  const PREFERRED_ORDER = ["猪", "牛", "羊", "鸡", "鸭", "鱼", "虾", "蟹", "蛋", "豆腐", "素菜", "其他"];
+
+  const catGrid = document.getElementById("catGrid");
+  const selectedCountEl = document.getElementById("selectedCount");
+  const drawBtn = document.getElementById("drawBtn");
+  const drawHint = document.getElementById("drawHint");
+  const deckStage = document.getElementById("deckStage");
+  const deckWrap = document.getElementById("deckWrap");
+  const deckCaption = document.getElementById("deckCaption");
+  const resultsArea = document.getElementById("resultsArea");
+  const resultsHeader = resultsArea.querySelector(".results-header");
+  const resultsTitle = document.getElementById("resultsTitle");
+  const resultsSub = document.getElementById("resultsSub");
+  const resultsList = document.getElementById("resultsList");
+  const chosenBanner = document.getElementById("chosenBanner");
+  const mealModal = document.getElementById("mealModal");
+  const mealModalText = document.getElementById("mealModalText");
+  const mealLunchBtn = document.getElementById("mealLunchBtn");
+  const mealDinnerBtn = document.getElementById("mealDinnerBtn");
+  const mealCancelBtn = document.getElementById("mealCancelBtn");
+
+  function openMealModal() {
+    if (chosenIndex === -1 || !currentDraws[chosenIndex]) return;
+    mealModalText.textContent = "把「" + currentDraws[chosenIndex].dish.name + "」加进今天哪一餐的菜单？";
+    mealModal.classList.add("is-open");
+  }
+  function closeMealModal() { mealModal.classList.remove("is-open"); }
+  mealCancelBtn.addEventListener("click", closeMealModal);
+  mealModal.addEventListener("click", function (e) { if (e.target === mealModal) closeMealModal(); });
+
+  function todayStr() {
+    const n = new Date();
+    return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  }
+  function savePick(meal) {
+    if (chosenIndex === -1 || !currentDraws[chosenIndex]) return;
+    const dish = currentDraws[chosenIndex].dish;
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem("fangzong_picks_v1") || "{}"); } catch (e) { all = {}; }
+    const ds = todayStr();
+    if (!all[ds]) all[ds] = {};
+    all[ds][meal] = { name: dish.name, url: dish.url, cat: dish.cat, reason: dish.reason, kcal: dish.kcal };
+    try { localStorage.setItem("fangzong_picks_v1", JSON.stringify(all)); } catch (e) {}
+    vibe(20);
+    closeMealModal();
+    showModal("已加入菜单 ✓", "「" + dish.name + "」已加到今天" + (meal === "lunch" ? "午餐" : "晚餐") + "，回主页就能在那一餐的最上面看到。");
+  }
+  mealLunchBtn.addEventListener("click", function () { savePick("lunch"); });
+  mealDinnerBtn.addEventListener("click", function () { savePick("dinner"); });
+  const againBtn = document.getElementById("againBtn");
+  const warnModal = document.getElementById("warnModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalText = document.getElementById("modalText");
+  const modalOkBtn = document.getElementById("modalOkBtn");
+
+  const selectedCats = [];
+  const lastPickedByCat = new Map();
+  let currentDraws = [];
+  let chosenIndex = -1;
+  let isDrawing = false;
+  let lastFocusedEl = null;
+  let rejectTimer = null;
+
+  function normCat(cat) {
+    return (cat === "其他" || cat === "其他肉类") ? "其他" : cat;
+  }
+
+  function vibe(pattern) {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+      try {
+        navigator.vibrate(pattern);
+      } catch (_) {}
+    }
+  }
+
+  function playAnimation(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function showModal(title, message) {
+    lastFocusedEl = document.activeElement;
+    modalTitle.textContent = title;
+    modalText.textContent = message;
+    warnModal.classList.add("is-open");
+    modalOkBtn.focus();
+  }
+
+  function closeModal() {
+    warnModal.classList.remove("is-open");
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  modalOkBtn.addEventListener("click", closeModal);
+  warnModal.addEventListener("click", function (e) {
+    if (e.target === warnModal) closeModal();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && warnModal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+
+  const dishesByCat = new Map();
+  DISHES.forEach(function (dish) {
+    const key = normCat(dish.cat);
+    if (!dishesByCat.has(key)) dishesByCat.set(key, []);
+    dishesByCat.get(key).push(dish);
+  });
+
+  const catList = Array.from(dishesByCat.keys()).sort(function (a, b) {
+    const ia = PREFERRED_ORDER.indexOf(a);
+    const ib = PREFERRED_ORDER.indexOf(b);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b, "zh-CN");
+  });
+
+  function updateControls() {
+    const n = selectedCats.length;
+    selectedCountEl.textContent = "已选 " + n + " / " + MAX_CATS;
+    if (n === 0) {
+      drawBtn.classList.add("is-idle");
+      drawBtn.setAttribute("aria-disabled", "true");
+      drawHint.textContent = "先选 1–3 样想吃的食材";
+    } else {
+      drawBtn.classList.remove("is-idle");
+      drawBtn.setAttribute("aria-disabled", "false");
+      drawHint.textContent = n === 1
+        ? "已选 1 样，将为「" + selectedCats[0] + "」抽出 1 道菜"
+        : "已选 " + n + " 样（" + selectedCats.join("、") + "），各抽 1 道供你选";
+    }
+  }
+
+  catList.forEach(function (cat) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-pill";
+    btn.setAttribute("aria-pressed", "false");
+
+    const checkSpan = document.createElement("span");
+    checkSpan.className = "cat-check";
+    checkSpan.setAttribute("aria-hidden", "true");
+    checkSpan.textContent = "✓";
+
+    const labelSpan = document.createElement("span");
+    labelSpan.textContent = cat;
+
+    const countSpan = document.createElement("span");
+    countSpan.className = "cat-count";
+    countSpan.textContent = "· " + dishesByCat.get(cat).length + "道";
+
+    btn.appendChild(checkSpan);
+    btn.appendChild(labelSpan);
+    btn.appendChild(countSpan);
+
+    btn.addEventListener("click", function () {
+      if (isDrawing) return;
+
+      const existingIdx = selectedCats.indexOf(cat);
+      if (existingIdx !== -1) {
+        selectedCats.splice(existingIdx, 1);
+        btn.classList.remove("is-selected", "anim-bounce", "anim-shake");
+        btn.setAttribute("aria-pressed", "false");
+        updateControls();
+        return;
+      }
+
+      if (selectedCats.length >= MAX_CATS) {
+        vibe([40, 50, 40]);
+        playAnimation(btn, "anim-shake");
+        if (rejectTimer) window.clearTimeout(rejectTimer);
+        rejectTimer = window.setTimeout(function () {
+          rejectTimer = null;
+          showModal(
+            "先停一下",
+            "已经选了 3 样了，馋的种类太多容易血糖超标，今天就先这几样吧。"
+          );
+        }, 380);
+        return;
+      }
+
+      selectedCats.push(cat);
+      btn.classList.add("is-selected");
+      btn.setAttribute("aria-pressed", "true");
+      playAnimation(btn, "anim-bounce");
+      vibe(10);
+      updateControls();
+    });
+
+    catGrid.appendChild(btn);
+  });
+
+  function pickOneFromCat(cat) {
+    const pool = dishesByCat.get(cat) || [];
+    if (pool.length === 0) return null;
+    const prev = lastPickedByCat.get(cat);
+    const candidates = (prev && pool.length > 1)
+      ? pool.filter(function (d) { return d !== prev; })
+      : pool;
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    lastPickedByCat.set(cat, picked);
+    return picked;
+  }
+
+  function renderChoiceState() {
+    const cards = resultsList.querySelectorAll(".result-card");
+    cards.forEach(function (card, idx) {
+      const pickBtn = card.querySelector(".btn-pick");
+      const kicker = card.querySelector(".result-kicker");
+      if (chosenIndex === -1) {
+        card.classList.remove("is-chosen", "is-dimmed");
+        pickBtn.classList.remove("is-picked");
+        pickBtn.textContent = "就吃这一道";
+        kicker.textContent = currentDraws.length === 1
+          ? "就是这一道 · 点到为止"
+          : "第 " + (idx + 1) + " 张 · " + currentDraws[idx].uiCat;
+      } else if (idx === chosenIndex) {
+        card.classList.add("is-chosen");
+        card.classList.remove("is-dimmed");
+        pickBtn.classList.add("is-picked");
+        pickBtn.textContent = "✓ 已选定吃这道";
+        kicker.textContent = "✓ 今晚就吃这一道";
+      } else {
+        card.classList.remove("is-chosen");
+        card.classList.add("is-dimmed");
+        pickBtn.classList.remove("is-picked");
+        pickBtn.textContent = "改选这一道";
+        kicker.textContent = "第 " + (idx + 1) + " 张 · " + currentDraws[idx].uiCat;
+      }
+    });
+
+    if (chosenIndex !== -1 && currentDraws[chosenIndex]) {
+      chosenBanner.textContent = "✓ 已选定吃「" + currentDraws[chosenIndex].dish.name + "」，点到为止，开心解馋！";
+      chosenBanner.hidden = false;
+      playAnimation(chosenBanner, "is-popping");
+    } else {
+      chosenBanner.hidden = true;
+    }
+  }
+
+  function renderDraws(draws) {
+    currentDraws = draws;
+    chosenIndex = -1;
+    resultsList.innerHTML = "";
+
+    if (draws.length === 1) {
+      resultsHeader.hidden = true;
+      againBtn.textContent = "再抽一道";
+    } else {
+      resultsHeader.hidden = false;
+      resultsTitle.textContent = "抽出了 " + draws.length + " 道解馋菜";
+      resultsSub.textContent = "点一下「就吃这一道」拍板今天吃哪一个";
+      againBtn.textContent = "再抽一批（" + draws.length + " 道）";
+    }
+
+    draws.forEach(function (entry, idx) {
+      const dish = entry.dish;
+      const card = document.createElement("article");
+      card.className = "result-card is-entering";
+      card.style.animationDelay = (idx * 110) + "ms";
+
+      const kicker = document.createElement("p");
+      kicker.className = "result-kicker";
+
+      const nameEl = document.createElement("h3");
+      nameEl.className = "result-name";
+      nameEl.textContent = dish.name;
+
+      const tagsEl = document.createElement("div");
+      tagsEl.className = "result-tags";
+
+      const catTag = document.createElement("span");
+      catTag.className = "tag tag-cat";
+      catTag.textContent = entry.uiCat;
+      tagsEl.appendChild(catTag);
+
+      const reasonTag = document.createElement("span");
+      reasonTag.className = "tag tag-reason";
+      reasonTag.textContent = dish.reason;
+      tagsEl.appendChild(reasonTag);
+
+      if (dish.kcal !== null && dish.kcal !== undefined) {
+        const kcalTag = document.createElement("span");
+        kcalTag.className = "tag tag-kcal";
+        kcalTag.textContent = "约 " + dish.kcal + " 大卡";
+        tagsEl.appendChild(kcalTag);
+      }
+
+      const actionsEl = document.createElement("div");
+      actionsEl.className = "result-actions";
+
+      const pickBtn = document.createElement("button");
+      pickBtn.type = "button";
+      pickBtn.className = "btn-pick";
+      pickBtn.hidden = (draws.length === 1);
+      pickBtn.addEventListener("click", function () {
+        if (chosenIndex === idx) { openMealModal(); return; }
+        chosenIndex = idx;
+        vibe(15);
+        renderChoiceState();
+        openMealModal();
+      });
+
+      const recipeLink = document.createElement("a");
+      recipeLink.className = "btn-recipe";
+      recipeLink.href = dish.url;
+      recipeLink.textContent = "看看怎么做";
+
+      actionsEl.appendChild(pickBtn);
+      actionsEl.appendChild(recipeLink);
+
+      card.appendChild(kicker);
+      card.appendChild(nameEl);
+      card.appendChild(tagsEl);
+      card.appendChild(actionsEl);
+      resultsList.appendChild(card);
+    });
+
+    renderChoiceState();
+  }
+
+  function startDraw() {
+    if (isDrawing) return;
+
+    if (selectedCats.length === 0) {
+      vibe([40, 50, 40]);
+      playAnimation(drawBtn, "anim-shake");
+      showModal("先选食材", "先选 1–3 样想吃的食材，再开抽解馋哦。");
+      return;
+    }
+
+    const draws = [];
+    selectedCats.forEach(function (cat) {
+      const d = pickOneFromCat(cat);
+      if (d) draws.push({ uiCat: cat, dish: d });
+    });
+    if (draws.length === 0) return;
+
+    isDrawing = true;
+    drawBtn.disabled = true;
+    drawBtn.textContent = "抽取中…";
+    againBtn.disabled = true;
+
+    resultsArea.hidden = true;
+    deckStage.hidden = false;
+    deckCaption.textContent = "正在洗牌，为你从所选食材各翻 1 道…";
+
+    deckWrap.classList.remove("is-resting", "is-shuffling");
+    void deckWrap.offsetWidth;
+    deckWrap.classList.add("is-shuffling");
+
+    window.setTimeout(function () {
+      deckStage.hidden = true;
+      deckCaption.textContent = "选几样就给你各抽 1 道菜，抽完挑自己最想吃的";
+      deckWrap.classList.remove("is-shuffling");
+      deckWrap.classList.add("is-resting");
+
+      resultsArea.hidden = false;
+      renderDraws(draws);
+      vibe([20, 40, 20]);
+
+      isDrawing = false;
+      drawBtn.disabled = false;
+      drawBtn.textContent = "开抽 · 就馋这一口";
+      againBtn.disabled = false;
+    }, 1450);
+  }
+
+  drawBtn.addEventListener("click", startDraw);
+  againBtn.addEventListener("click", startDraw);
+
+  updateControls();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,758 @@
+[
+ {
+  "name": "朱雀汤",
+  "cat": "其他",
+  "reason": "含糖/甜口",
+  "kcal": 168,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E6%9C%B1%E9%9B%80%E6%B1%A4/%E6%9C%B1%E9%9B%80%E6%B1%A4.md"
+ },
+ {
+  "name": "空气炸锅面包片",
+  "cat": "其他",
+  "reason": "油炸",
+  "kcal": 254,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E9%9D%A2%E5%8C%85%E7%89%87.md"
+ },
+ {
+  "name": "腊八粥",
+  "cat": "其他",
+  "reason": "含糖/甜口",
+  "kcal": 2042,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E8%85%8A%E5%85%AB%E7%B2%A5.md"
+ },
+ {
+  "name": "银耳莲子粥",
+  "cat": "其他",
+  "reason": "含糖/甜口",
+  "kcal": 282,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/soup/%E9%93%B6%E8%80%B3%E8%8E%B2%E5%AD%90%E7%B2%A5/%E9%93%B6%E8%80%B3%E8%8E%B2%E5%AD%90%E7%B2%A5.md"
+ },
+ {
+  "name": "冷吃兔",
+  "cat": "其他肉类",
+  "reason": "油炸",
+  "kcal": 590,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%86%B7%E5%90%83%E5%85%94.md"
+ },
+ {
+  "name": "卤菜",
+  "cat": "其他肉类",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 467,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8D%A4%E8%8F%9C/%E5%8D%A4%E8%8F%9C.md"
+ },
+ {
+  "name": "番茄红酱",
+  "cat": "其他肉类",
+  "reason": "含糖/甜口",
+  "kcal": 1955,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%95%AA%E8%8C%84%E7%BA%A2%E9%85%B1.md"
+ },
+ {
+  "name": "尖叫牛蛙",
+  "cat": "牛",
+  "reason": "油炸",
+  "kcal": 1643,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B0%96%E5%8F%AB%E7%89%9B%E8%9B%99/%E5%B0%96%E5%8F%AB%E7%89%9B%E8%9B%99.md"
+ },
+ {
+  "name": "广式萝卜牛腩",
+  "cat": "牛",
+  "reason": "含糖/甜口",
+  "kcal": 483,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B9%BF%E5%BC%8F%E8%90%9D%E5%8D%9C%E7%89%9B%E8%85%A9/%E5%B9%BF%E5%BC%8F%E8%90%9D%E5%8D%9C%E7%89%9B%E8%85%A9.md"
+ },
+ {
+  "name": "柱候牛腩",
+  "cat": "牛",
+  "reason": "含糖/甜口",
+  "kcal": 980,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9/%E6%9F%B1%E5%80%99%E7%89%9B%E8%85%A9.md"
+ },
+ {
+  "name": "澳门湿版免治牛肉饭",
+  "cat": "牛",
+  "reason": "含糖/甜口",
+  "kcal": 1011,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%BE%B3%E9%97%A8%E6%B9%BF%E7%89%88%E5%85%8D%E6%B2%BB%E7%89%9B%E8%82%89%E9%A5%AD/%E6%BE%B3%E9%97%A8%E6%B9%BF%E7%89%88%E5%85%8D%E6%B2%BB%E7%89%9B%E8%82%89%E9%A5%AD.md"
+ },
+ {
+  "name": "西红柿土豆炖牛肉",
+  "cat": "牛",
+  "reason": "含糖/甜口",
+  "kcal": 827,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E5%9C%9F%E8%B1%86%E7%82%96%E7%89%9B%E8%82%89/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E5%9C%9F%E8%B1%86%E7%82%96%E7%89%9B%E8%82%89.md"
+ },
+ {
+  "name": "西红柿牛腩",
+  "cat": "牛",
+  "reason": "含糖/甜口",
+  "kcal": 1569,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%89%9B%E8%85%A9/%E8%A5%BF%E7%BA%A2%E6%9F%BF%E7%89%9B%E8%85%A9.md"
+ },
+ {
+  "name": "酱牛肉",
+  "cat": "牛",
+  "reason": "含糖/甜口",
+  "kcal": 2265,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%85%B1%E7%89%9B%E8%82%89/%E9%85%B1%E7%89%9B%E8%82%89.md"
+ },
+ {
+  "name": "农家一碗香",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 1638,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99/%E5%86%9C%E5%AE%B6%E4%B8%80%E7%A2%97%E9%A6%99.md"
+ },
+ {
+  "name": "南派红烧肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 3248,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E8%82%89/%E5%8D%97%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89.md"
+ },
+ {
+  "name": "台式卤肉饭",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 1495,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8F%B0%E5%BC%8F%E5%8D%A4%E8%82%89%E9%A5%AD/%E5%8F%B0%E5%BC%8F%E5%8D%A4%E8%82%89%E9%A5%AD.md"
+ },
+ {
+  "name": "咕噜肉",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 673,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%92%95%E5%99%9C%E8%82%89.md"
+ },
+ {
+  "name": "商芝肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸、高脂",
+  "kcal": 1621,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%95%86%E8%8A%9D%E8%82%89.md"
+ },
+ {
+  "name": "土豆炖排骨",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 991,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%9C%9F%E8%B1%86%E7%82%96%E6%8E%92%E9%AA%A8/%E5%9C%9F%E8%B1%86%E7%82%96%E6%8E%92%E9%AA%A8.md"
+ },
+ {
+  "name": "小米辣炒肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 620,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B0%8F%E7%B1%B3%E8%BE%A3%E7%82%92%E8%82%89.md"
+ },
+ {
+  "name": "小酥肉",
+  "cat": "猪",
+  "reason": "油炸",
+  "kcal": 1939,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B0%8F%E9%85%A5%E8%82%89.md"
+ },
+ {
+  "name": "带把肘子",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 1037,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B8%A6%E6%8A%8A%E8%82%98%E5%AD%90.md"
+ },
+ {
+  "name": "徽派红烧肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 3847,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89/%E5%BE%BD%E6%B4%BE%E7%BA%A2%E7%83%A7%E8%82%89.md"
+ },
+ {
+  "name": "梅菜扣肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸、高脂",
+  "kcal": 3756,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89/%E6%A2%85%E8%8F%9C%E6%89%A3%E8%82%89.md"
+ },
+ {
+  "name": "水煮肉片",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 361,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B0%B4%E7%85%AE%E8%82%89%E7%89%87.md"
+ },
+ {
+  "name": "洋葱炒猪肉",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 979,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B4%8B%E8%91%B1%E7%82%92%E7%8C%AA%E8%82%89.md"
+ },
+ {
+  "name": "淄博烧烤",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 650,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B7%84%E5%8D%9A%E7%83%A7%E7%83%A4/%E6%B7%84%E5%8D%9A%E7%83%A7%E7%83%A4.md"
+ },
+ {
+  "name": "湖南家常红烧肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 1348,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89/%E6%B9%96%E5%8D%97%E5%AE%B6%E5%B8%B8%E7%BA%A2%E7%83%A7%E8%82%89.md"
+ },
+ {
+  "name": "简易红烧肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 2775,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E8%82%89/%E7%AE%80%E6%98%93%E7%BA%A2%E7%83%A7%E8%82%89.md"
+ },
+ {
+  "name": "粉蒸肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 1606,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%B2%89%E8%92%B8%E8%82%89.md"
+ },
+ {
+  "name": "糖醋排骨",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 1022,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8/%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8.md"
+ },
+ {
+  "name": "糖醋里脊",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 1573,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%B3%96%E9%86%8B%E9%87%8C%E8%84%8A.md"
+ },
+ {
+  "name": "红烧猪蹄",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 639,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E7%8C%AA%E8%B9%84/%E7%BA%A2%E7%83%A7%E7%8C%AA%E8%B9%84.md"
+ },
+ {
+  "name": "老式锅包肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 882,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%80%81%E5%BC%8F%E9%94%85%E5%8C%85%E8%82%89/%E8%80%81%E5%BC%8F%E9%94%85%E5%8C%85%E8%82%89.md"
+ },
+ {
+  "name": "腐乳肉",
+  "cat": "猪",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 1190,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%85%90%E4%B9%B3%E8%82%89.md"
+ },
+ {
+  "name": "虎皮肘子",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 1018,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%99%8E%E7%9A%AE%E8%82%98%E5%AD%90.md"
+ },
+ {
+  "name": "豉汁排骨",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 1513,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%B1%89%E6%B1%81%E6%8E%92%E9%AA%A8.md"
+ },
+ {
+  "name": "酱排骨",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 1351,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%85%B1%E6%8E%92%E9%AA%A8/%E9%85%B1%E6%8E%92%E9%AA%A8.md"
+ },
+ {
+  "name": "醉排骨",
+  "cat": "猪",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 934,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%86%89%E6%8E%92%E9%AA%A8/%E9%86%89%E6%8E%92%E9%AA%A8.md"
+ },
+ {
+  "name": "青椒酿",
+  "cat": "猪",
+  "reason": "含糖/甜口",
+  "kcal": 1403,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%9D%92%E6%A4%92%E9%85%BF/%E9%9D%92%E6%A4%92%E9%85%BF.md"
+ },
+ {
+  "name": "乾隆白菜",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 150,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E4%B9%BE%E9%9A%86%E7%99%BD%E8%8F%9C/%E4%B9%BE%E9%9A%86%E7%99%BD%E8%8F%9C.md"
+ },
+ {
+  "name": "凉拌木耳",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 129,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3/%E5%87%89%E6%8B%8C%E6%9C%A8%E8%80%B3.md"
+ },
+ {
+  "name": "凉拌油麦菜",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 191,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E6%B2%B9%E9%BA%A6%E8%8F%9C.md"
+ },
+ {
+  "name": "凉拌金针菇",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 163,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E9%87%91%E9%92%88%E8%8F%87.md"
+ },
+ {
+  "name": "印度土豆花菜",
+  "cat": "素菜",
+  "reason": "油炸",
+  "kcal": 668,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%8D%B0%E5%BA%A6%E5%9C%9F%E8%B1%86%E8%8A%B1%E8%8F%9C.md"
+ },
+ {
+  "name": "印度葫芦丸子",
+  "cat": "素菜",
+  "reason": "油炸",
+  "kcal": 571,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%8D%B0%E5%BA%A6%E8%91%AB%E8%8A%A6%E4%B8%B8%E5%AD%90.md"
+ },
+ {
+  "name": "地三鲜",
+  "cat": "素菜",
+  "reason": "油炸",
+  "kcal": 264,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%9C%B0%E4%B8%89%E9%B2%9C/%E5%9C%B0%E4%B8%89%E9%B2%9C.md"
+ },
+ {
+  "name": "干锅花菜",
+  "cat": "素菜",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 759,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%B9%B2%E9%94%85%E8%8A%B1%E8%8F%9C/%E5%B9%B2%E9%94%85%E8%8A%B1%E8%8F%9C.md"
+ },
+ {
+  "name": "拔丝土豆",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 1158,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86/%E6%8B%94%E4%B8%9D%E5%9C%9F%E8%B1%86.md"
+ },
+ {
+  "name": "松仁玉米",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 580,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E6%9D%BE%E4%BB%81%E7%8E%89%E7%B1%B3.md"
+ },
+ {
+  "name": "炒青菜",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 152,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%82%92%E9%9D%92%E8%8F%9C.md"
+ },
+ {
+  "name": "炸洋葱花",
+  "cat": "素菜",
+  "reason": "油炸",
+  "kcal": 850,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%82%B8%E6%B4%8B%E8%91%B1%E8%8A%B1/%E7%82%B8%E6%B4%8B%E8%91%B1%E8%8A%B1.md"
+ },
+ {
+  "name": "糖拌西红柿",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 104,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF/%E7%B3%96%E6%8B%8C%E8%A5%BF%E7%BA%A2%E6%9F%BF.md"
+ },
+ {
+  "name": "红烧茄子",
+  "cat": "素菜",
+  "reason": "油炸",
+  "kcal": 547,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%BA%A2%E7%83%A7%E8%8C%84%E5%AD%90.md"
+ },
+ {
+  "name": "蒜蓉空心菜",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 440,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C/%E8%92%9C%E8%93%89%E7%A9%BA%E5%BF%83%E8%8F%9C.md"
+ },
+ {
+  "name": "蒜蓉西兰花",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 187,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%92%9C%E8%93%89%E8%A5%BF%E5%85%B0%E8%8A%B1.md"
+ },
+ {
+  "name": "蒲烧茄子",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 326,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%92%B2%E7%83%A7%E8%8C%84%E5%AD%90.md"
+ },
+ {
+  "name": "虎皮青椒",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 341,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92/%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92.md"
+ },
+ {
+  "name": "蚝油生菜",
+  "cat": "素菜",
+  "reason": "含糖/甜口",
+  "kcal": 125,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%9A%9D%E6%B2%B9%E7%94%9F%E8%8F%9C.md"
+ },
+ {
+  "name": "枝竹羊腩煲",
+  "cat": "羊",
+  "reason": "含糖/甜口",
+  "kcal": 2391,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%9E%9D%E7%AB%B9%E7%BE%8A%E8%85%A9%E7%85%B2/%E6%9E%9D%E7%AB%B9%E7%BE%8A%E8%85%A9%E7%85%B2.md"
+ },
+ {
+  "name": "羊排焖面",
+  "cat": "羊",
+  "reason": "含糖/甜口",
+  "kcal": 1616,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BE%8A%E6%8E%92%E7%84%96%E9%9D%A2/%E7%BE%8A%E6%8E%92%E7%84%96%E9%9D%A2.md"
+ },
+ {
+  "name": "萝卜炖羊排",
+  "cat": "羊",
+  "reason": "含糖/甜口",
+  "kcal": 1259,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%90%9D%E5%8D%9C%E7%82%96%E7%BE%8A%E6%8E%92.md"
+ },
+ {
+  "name": "小龙虾",
+  "cat": "虾",
+  "reason": "油炸",
+  "kcal": 571,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E5%B0%8F%E9%BE%99%E8%99%BE/%E5%B0%8F%E9%BE%99%E8%99%BE.md"
+ },
+ {
+  "name": "油焖大虾",
+  "cat": "虾",
+  "reason": "含糖/甜口",
+  "kcal": 584,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE/%E6%B2%B9%E7%84%96%E5%A4%A7%E8%99%BE.md"
+ },
+ {
+  "name": "芥末罗氏虾",
+  "cat": "虾",
+  "reason": "含糖/甜口",
+  "kcal": 579,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%8A%A5%E6%9C%AB%E7%BD%97%E6%B0%8F%E8%99%BE/%E8%8A%A5%E6%9C%AB%E7%BD%97%E6%B0%8F%E8%99%BE.md"
+ },
+ {
+  "name": "芥末黄油罗氏虾",
+  "cat": "虾",
+  "reason": "含糖/甜口",
+  "kcal": 637,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%8A%A5%E6%9C%AB%E9%BB%84%E6%B2%B9%E7%BD%97%E6%B0%8F%E8%99%BE/%E8%8A%A5%E6%9C%AB%E9%BB%84%E6%B2%B9%E7%BD%97%E6%B0%8F%E8%99%BE.md"
+ },
+ {
+  "name": "黄油煎虾",
+  "cat": "虾",
+  "reason": "含糖/甜口",
+  "kcal": 741,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%BB%84%E6%B2%B9%E7%85%8E%E8%99%BE/%E9%BB%84%E6%B2%B9%E7%85%8E%E8%99%BE.md"
+ },
+ {
+  "name": "油醋爆蛋",
+  "cat": "蛋",
+  "reason": "含糖/甜口",
+  "kcal": 471,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E6%B2%B9%E9%86%8B%E7%88%86%E8%9B%8B.md"
+ },
+ {
+  "name": "苏格兰蛋",
+  "cat": "蛋",
+  "reason": "油炸",
+  "kcal": 599,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B/%E8%8B%8F%E6%A0%BC%E5%85%B0%E8%9B%8B.md"
+ },
+ {
+  "name": "茶叶蛋",
+  "cat": "蛋",
+  "reason": "含糖/甜口",
+  "kcal": 193,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E8%8C%B6%E5%8F%B6%E8%9B%8B.md"
+ },
+ {
+  "name": "蛋煎糍粑",
+  "cat": "蛋",
+  "reason": "含糖/甜口",
+  "kcal": 379,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E8%9B%8B%E7%85%8E%E7%B3%8D%E7%B2%91.md"
+ },
+ {
+  "name": "蛏抱蛋",
+  "cat": "蛋",
+  "reason": "油炸",
+  "kcal": 1229,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%9B%8F%E6%8A%B1%E8%9B%8B/%E8%9B%8F%E6%8A%B1%E8%9B%8B.md"
+ },
+ {
+  "name": "雷椒皮蛋",
+  "cat": "蛋",
+  "reason": "含糖/甜口",
+  "kcal": 448,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E9%9B%B7%E6%A4%92%E7%9A%AE%E8%9B%8B.md"
+ },
+ {
+  "name": "韩国麻药鸡蛋",
+  "cat": "蛋",
+  "reason": "含糖/甜口",
+  "kcal": 669,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/breakfast/%E9%9F%A9%E5%9B%BD%E9%BA%BB%E8%8D%AF%E9%B8%A1%E8%9B%8B.md"
+ },
+ {
+  "name": "鸡蛋花",
+  "cat": "蛋",
+  "reason": "含糖/甜口",
+  "kcal": 107,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E9%B8%A1%E8%9B%8B%E8%8A%B1/%E9%B8%A1%E8%9B%8B%E8%8A%B1.md"
+ },
+ {
+  "name": "肉蟹煲",
+  "cat": "蟹",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 2111,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%82%89%E8%9F%B9%E7%85%B2.md"
+ },
+ {
+  "name": "酱炖蟹",
+  "cat": "蟹",
+  "reason": "含糖/甜口",
+  "kcal": 468,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%85%B1%E7%82%96%E8%9F%B9.md"
+ },
+ {
+  "name": "凉拌豆腐",
+  "cat": "豆腐",
+  "reason": "含糖/甜口",
+  "kcal": 343,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%87%89%E6%8B%8C%E8%B1%86%E8%85%90.md"
+ },
+ {
+  "name": "家常日本豆腐",
+  "cat": "豆腐",
+  "reason": "含糖/甜口",
+  "kcal": 946,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E5%AE%B6%E5%B8%B8%E6%97%A5%E6%9C%AC%E8%B1%86%E8%85%90.md"
+ },
+ {
+  "name": "皮蛋豆腐",
+  "cat": "豆腐",
+  "reason": "含糖/甜口",
+  "kcal": 566,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E7%9A%AE%E8%9B%8B%E8%B1%86%E8%85%90.md"
+ },
+ {
+  "name": "脆皮豆腐",
+  "cat": "豆腐",
+  "reason": "含糖/甜口",
+  "kcal": 840,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/vegetable_dish/%E8%84%86%E7%9A%AE%E8%B1%86%E8%85%90.md"
+ },
+ {
+  "name": "响油鳝丝",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 556,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E5%93%8D%E6%B2%B9%E9%B3%9D%E4%B8%9D.md"
+ },
+ {
+  "name": "糖醋鲤鱼",
+  "cat": "鱼",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 1011,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC/%E7%B3%96%E9%86%8B%E9%B2%A4%E9%B1%BC.md"
+ },
+ {
+  "name": "红烧鱼",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 570,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E7%BA%A2%E7%83%A7%E9%B1%BC.md"
+ },
+ {
+  "name": "红烧鲤鱼",
+  "cat": "鱼",
+  "reason": "含糖/甜口、高脂",
+  "kcal": 1051,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E7%BA%A2%E7%83%A7%E9%B2%A4%E9%B1%BC.md"
+ },
+ {
+  "name": "葱烧海参",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 299,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82/%E8%91%B1%E7%83%A7%E6%B5%B7%E5%8F%82.md"
+ },
+ {
+  "name": "豆豉鲮鱼油麦菜",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 416,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C/%E8%B1%86%E8%B1%89%E9%B2%AE%E9%B1%BC%E6%B2%B9%E9%BA%A6%E8%8F%9C.md"
+ },
+ {
+  "name": "阳朔啤酒鱼",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 1092,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%98%B3%E6%9C%94%E5%95%A4%E9%85%92%E9%B1%BC/%E9%98%B3%E6%9C%94%E5%95%A4%E9%85%92%E9%B1%BC.md"
+ },
+ {
+  "name": "香煎翘嘴鱼",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 820,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%A6%99%E7%85%8E%E7%BF%98%E5%98%B4%E9%B1%BC/%E9%A6%99%E7%85%8E%E7%BF%98%E5%98%B4%E9%B1%BC.md"
+ },
+ {
+  "name": "鱼香肉丝",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 421,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%B1%BC%E9%A6%99%E8%82%89%E4%B8%9D.md"
+ },
+ {
+  "name": "鳊鱼炖豆腐",
+  "cat": "鱼",
+  "reason": "含糖/甜口",
+  "kcal": 524,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/aquatic/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90/%E9%B3%8A%E9%B1%BC%E7%82%96%E8%B1%86%E8%85%90.md"
+ },
+ {
+  "name": "凉拌鸡丝",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 293,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D/%E5%87%89%E6%8B%8C%E9%B8%A1%E4%B8%9D.md"
+ },
+ {
+  "name": "口水鸡",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 1392,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8F%A3%E6%B0%B4%E9%B8%A1/%E5%8F%A3%E6%B0%B4%E9%B8%A1.md"
+ },
+ {
+  "name": "可乐鸡翅",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 960,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%8F%AF%E4%B9%90%E9%B8%A1%E7%BF%85.md"
+ },
+ {
+  "name": "宫保鸡丁",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 1790,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81.md"
+ },
+ {
+  "name": "干煸仔鸡",
+  "cat": "鸡",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 1300,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%B9%B2%E7%85%B8%E4%BB%94%E9%B8%A1/%E5%B9%B2%E7%85%B8%E4%BB%94%E9%B8%A1.md"
+ },
+ {
+  "name": "新疆大盘鸡",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 1108,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1/%E6%96%B0%E7%96%86%E5%A4%A7%E7%9B%98%E9%B8%A1.md"
+ },
+ {
+  "name": "无骨鸡爪",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 815,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%97%A0%E9%AA%A8%E9%B8%A1%E7%88%AA/%E6%97%A0%E9%AA%A8%E9%B8%A1%E7%88%AA.md"
+ },
+ {
+  "name": "椒盐排条",
+  "cat": "鸡",
+  "reason": "油炸",
+  "kcal": 1290,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E6%A4%92%E7%9B%90%E6%8E%92%E6%9D%A1.md"
+ },
+ {
+  "name": "甜辣烤全翅",
+  "cat": "鸡",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 775,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%94%9C%E8%BE%A3%E7%83%A4%E5%85%A8%E7%BF%85.md"
+ },
+ {
+  "name": "空气炸锅脆皮现腌炸鸡",
+  "cat": "鸡",
+  "reason": "油炸",
+  "kcal": 700,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E8%84%86%E7%9A%AE%E7%8E%B0%E8%85%8C%E7%82%B8%E9%B8%A1/%E7%A9%BA%E6%B0%94%E7%82%B8%E9%94%85%E8%84%86%E7%9A%AE%E7%8E%B0%E8%85%8C%E7%82%B8%E9%B8%A1.md"
+ },
+ {
+  "name": "红烧鸡翅",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 1016,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E7%BA%A2%E7%83%A7%E9%B8%A1%E7%BF%85.md"
+ },
+ {
+  "name": "荔枝肉",
+  "cat": "鸡",
+  "reason": "含糖/甜口、油炸",
+  "kcal": 681,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%8D%94%E6%9E%9D%E8%82%89/%E8%8D%94%E6%9E%9D%E8%82%89.md"
+ },
+ {
+  "name": "葱烧鸡腿",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 850,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%91%B1%E7%83%A7%E9%B8%A1%E8%85%BF.md"
+ },
+ {
+  "name": "贵州辣子鸡",
+  "cat": "鸡",
+  "reason": "油炸",
+  "kcal": 1441,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E8%B4%B5%E5%B7%9E%E8%BE%A3%E5%AD%90%E9%B8%A1/%E8%B4%B5%E5%B7%9E%E8%BE%A3%E5%AD%90%E9%B8%A1.md"
+ },
+ {
+  "name": "黄焖鸡",
+  "cat": "鸡",
+  "reason": "含糖/甜口",
+  "kcal": 766,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E9%BB%84%E7%84%96%E9%B8%A1.md"
+ },
+ {
+  "name": "啤酒鸭",
+  "cat": "鸭",
+  "reason": "含糖/甜口",
+  "kcal": 170,
+  "url": "https://github.com/Anduin2017/HowToCook/blob/master/dishes/meat_dish/%E5%95%A4%E9%85%92%E9%B8%AD/%E5%95%A4%E9%85%92%E9%B8%AD.md"
+ }
+]
