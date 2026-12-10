@@ -2,15 +2,15 @@
 """随机生成每日菜单（带搭配约束），写回 index.html 的 SCHEDULE 区段。
 规则：早餐单出；午/晚 = 主菜+素菜+主食；汤每天 1 次只作配汤、午晚轮换；
 午晚主菜不同蛋白类别；各池最小重复间隔；午/晚餐碳水尽量落在 45-80 g。
-2026-12-11 及以前的已定菜单保持不变，从 2026-12-12 开始随机重排。"""
+2026-12-12 及以前的已定菜单保持不变，从 2026-12-13 开始随机重排。"""
 import json, os, re, random, datetime, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-KEEP_UNTIL = "2026-12-11"
-START = datetime.date(2026, 12, 12)
+KEEP_UNTIL = "2026-12-12"
+START = datetime.date(2026, 12, 13)
 END = datetime.date(2027, 5, 31)
 GAPS = {"breakfasts": 15, "mains": 12, "vegs": 10, "soups": 10, "staples": 4}
-SEED = 20261212
+SEED = 20261213
 
 data = json.load(open(f"{BASE}/recipes.json", encoding="utf-8"))
 BYID = {}
@@ -35,7 +35,7 @@ for iso in sorted(kept):
     e = kept[iso]
     ordinal = datetime.date.fromisoformat(iso).toordinal()
     ids = [e["b"], *e["l"], *e["d"]] + ([e["soup"]] if e.get("soup") else [])
-    age = datetime.date(2026, 12, 11).toordinal() - ordinal
+    age = datetime.date(2026, 12, 12).toordinal() - ordinal
     for i in ids:
         last_used[i] = ordinal
         weights[i] = 100 * (DECAY ** age)
