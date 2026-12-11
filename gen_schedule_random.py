@@ -2,15 +2,15 @@
 """随机生成每日菜单（带搭配约束），写回 index.html 的 SCHEDULE 区段。
 规则：早餐单出；午/晚 = 主菜+素菜+主食；汤每天 1 次只作配汤、午晚轮换；
 午晚主菜不同蛋白类别；各池最小重复间隔；午/晚餐碳水尽量落在 45-80 g。
-2026-12-12 及以前的已定菜单保持不变，从 2026-12-13 开始随机重排。"""
+2026-12-13 及以前的已定菜单保持不变，从 2026-12-14 开始随机重排。"""
 import json, os, re, random, datetime, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-KEEP_UNTIL = "2026-12-12"
-START = datetime.date(2026, 12, 13)
+KEEP_UNTIL = "2026-12-13"
+START = datetime.date(2026, 12, 14)
 END = datetime.date(2027, 5, 31)
 GAPS = {"breakfasts": 15, "mains": 12, "vegs": 10, "soups": 10, "staples": 4}
-SEED = 20261213
+SEED = 20261214
 
 data = json.load(open(f"{BASE}/recipes.json", encoding="utf-8"))
 BYID = {}
@@ -35,10 +35,13 @@ for iso in sorted(kept):
     e = kept[iso]
     ordinal = datetime.date.fromisoformat(iso).toordinal()
     ids = [e["b"], *e["l"], *e["d"]] + ([e["soup"]] if e.get("soup") else [])
-    age = datetime.date(2026, 12, 12).toordinal() - ordinal
+    age = datetime.date(2026, 12, 13).toordinal() - ordinal
     for i in ids:
         last_used[i] = ordinal
         weights[i] = 100 * (DECAY ** age)
+
+class NoCandidate(Exception):
+    pass
 
 def pick(pool, ordinal, extra_ok=None):
     ids = [d["id"] for d in data[pool]]
@@ -47,6 +50,8 @@ def pick(pool, ordinal, extra_ok=None):
              and (extra_ok is None or extra_ok(i))]
     if not cands:  # 实在没菜可挑时放宽硬底线
         cands = [i for i in ids if extra_ok is None or extra_ok(i)]
+    if not cands:  # 约束本身无解（如主食碳水带装不下）→ 整天重摇
+        raise NoCandidate(pool)
     ws = [1.0 / (1.0 + weights.get(i, 0.0)) for i in cands]
     choice = rng.choices(cands, weights=ws, k=1)[0]
     last_used[choice] = ordinal
@@ -67,19 +72,28 @@ day = START
 soup_side = "dinner" if kept[max(kept)]["s"] == "lunch" else "lunch"
 while day <= END:
     iso = day.isoformat(); o = day.toordinal()
-    b = pick("breakfasts", o)
-    lm = pick("mains", o)
-    dm = pick("mains", o, extra_ok=lambda i: BYID[i]["cat"] != BYID[lm]["cat"])
-    lv = pick("vegs", o)
-    dv = pick("vegs", o, extra_ok=lambda i: i != lv)
-    soup = pick("soups", o)
-    # staples: prefer choices that put each meal's carbs in 45-80
-    def staple_ok(total_without):
-        def f(i):
-            return 45 <= total_without + BYID[i]["carb"] <= 80
-        return f
-    lt = pick("staples", o, extra_ok=staple_ok(BYID[lm]["carb"] + BYID[lv]["carb"] + (BYID[soup]["carb"] if soup_side == "lunch" else 0)))
-    dt_ = pick("staples", o, extra_ok=lambda i: i != lt and 45 <= BYID[dm]["carb"] + BYID[dv]["carb"] + BYID[i]["carb"] + (BYID[soup]["carb"] if soup_side == "dinner" else 0) <= 80)
+    for attempt in range(100):
+        saved_weights, saved_last = dict(weights), dict(last_used)
+        try:
+            b = pick("breakfasts", o)
+            lm = pick("mains", o)
+            dm = pick("mains", o, extra_ok=lambda i: BYID[i]["cat"] != BYID[lm]["cat"])
+            lv = pick("vegs", o)
+            dv = pick("vegs", o, extra_ok=lambda i: i != lv)
+            soup = pick("soups", o)
+            # staples: prefer choices that put each meal's carbs in 45-80
+            def staple_ok(total_without):
+                def f(i):
+                    return 45 <= total_without + BYID[i]["carb"] <= 80
+                return f
+            lt = pick("staples", o, extra_ok=staple_ok(BYID[lm]["carb"] + BYID[lv]["carb"] + (BYID[soup]["carb"] if soup_side == "lunch" else 0)))
+            dt_ = pick("staples", o, extra_ok=lambda i: i != lt and 45 <= BYID[dm]["carb"] + BYID[dv]["carb"] + BYID[i]["carb"] + (BYID[soup]["carb"] if soup_side == "dinner" else 0) <= 80)
+            break
+        except NoCandidate:
+            weights.clear(); weights.update(saved_weights)
+            last_used.clear(); last_used.update(saved_last)
+    else:
+        raise RuntimeError(f"{iso}: 100 次重摇仍排不出合格菜单")
     out[iso] = {"b": b, "l": [lm, lv, lt], "d": [dm, dv, dt_], "s": soup_side, "soup": soup}
     soup_side = "dinner" if soup_side == "lunch" else "lunch"
     decay_weights()
